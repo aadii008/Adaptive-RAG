@@ -1,0 +1,32 @@
+<aside class="sessions">
+  <div class="header-bar">
+    <h2>💬 Chats</h2>
+    <button class="new-btn" (click)="onNewChat()" title="New chat">
+      ＋
+    </button>
+  </div>
+
+  @if (sessions().length === 0) {
+    <p class="empty">No conversations yet.<br>Start chatting to create one.</p>
+  }
+
+  <ul class="list">
+    @for (s of sessions(); track s.session_id) {
+      <li
+        class="session"
+        [class.active]="s.session_id === activeId"
+        (click)="onSwitch(s.session_id)"
+      >
+        <div class="content">
+          <div class="name">{{ s.name }}</div>
+          <div class="meta">
+            {{ relativeTime(s.updated) }} · {{ s.message_count }} msgs
+          </div>
+        </div>
+        <button class="del" (click)="onDelete(s.session_id, $event)" title="Delete">
+          🗑️
+        </button>
+      </li>
+    }
+  </ul>
+</aside>

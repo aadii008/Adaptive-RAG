@@ -1,0 +1,26 @@
+<div class="layout">
+  <app-header (openUpload)="showUpload.set(true)" />
+
+  <div class="main">
+    <app-sessions
+      [activeId]="session.sessionId()"
+      (switch)="onSwitchSession($event)"
+      (newChat)="onNewChat()"
+    />
+
+    <div class="conversation">
+      <app-chat-window
+        [messages]="messages()"
+        [loading]="loading()"
+      />
+      <app-chat-input
+        [disabled]="loading()"
+        (send)="onSend($event)"
+      />
+    </div>
+  </div>
+
+  @if (showUpload()) {
+    <app-upload (close)="showUpload.set(false)" />
+  }
+</div>

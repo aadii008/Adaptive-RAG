@@ -1,0 +1,16 @@
+<div class="input-bar">
+  <input
+    type="text"
+    [(ngModel)]="value"
+    (keyup.enter)="submit()"
+    [disabled]="disabled"
+    placeholder="Ask anything about your documents…"
+  />
+  <button
+    class="send"
+    (click)="submit()"
+    [disabled]="disabled || !value.trim()"
+  >
+    Send ➤
+  </button>
+</div>

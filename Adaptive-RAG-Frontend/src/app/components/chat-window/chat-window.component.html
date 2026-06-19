@@ -1,0 +1,35 @@
+<div class="chat" #chatBox>
+  @if (messages.length === 0 && !loading) {
+    <div class="empty">
+      <div class="empty-icon">💬</div>
+      <h3>Start a conversation</h3>
+      <p>Upload a document on the left, then ask a question about it.</p>
+    </div>
+  }
+
+  @for (msg of messages; track $index) {
+    <div
+      class="msg"
+      [class.user]="msg.role === 'user'"
+      [class.bot]="msg.role === 'bot'"
+      [class.error]="msg.error"
+    >
+      <div class="avatar">{{ msg.role === 'user' ? '🧑' : '🤖' }}</div>
+      <div class="bubble">
+        <div class="bubble-text">{{ msg.text }}</div>
+        <div class="time">{{ msg.timestamp | date:'shortTime' }}</div>
+      </div>
+    </div>
+  }
+
+  @if (loading) {
+    <div class="msg bot">
+      <div class="avatar">🤖</div>
+      <div class="bubble">
+        <div class="dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  }
+</div>

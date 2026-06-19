@@ -1,0 +1,19 @@
+.input-bar {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.input-bar input { flex: 1; }
+
+.send {
+  background: var(--primary);
+  color: white;
+  padding: 0.7rem 1.25rem;
+}
+
+.send:hover:not(:disabled) {
+  background: var(--primary-hover);
+}

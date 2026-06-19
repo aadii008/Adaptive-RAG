@@ -1,0 +1,47 @@
+<div class="overlay" (click)="onOverlayClick($event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📚 Upload Document</h2>
+      <button class="close-btn" (click)="onClose()" title="Close">✕</button>
+    </div>
+
+    <p class="hint">Upload a PDF or TXT file to make it searchable.</p>
+
+    <label class="file-input">
+      <input
+        type="file"
+        accept=".pdf,.txt"
+        (change)="onFile($event)"
+        [disabled]="uploading()"
+      />
+      <span class="file-label">
+        {{ selectedFile ? selectedFile.name : '📎 Choose File' }}
+      </span>
+    </label>
+
+    <input
+      type="text"
+      placeholder="Description (e.g. HR leave policy)"
+      [(ngModel)]="description"
+      [disabled]="uploading()"
+    />
+
+    <button
+      class="upload-btn"
+      (click)="submit()"
+      [disabled]="uploading() || !selectedFile || !description.trim()"
+    >
+      @if (uploading()) {
+        <span class="spinner"></span> Uploading…
+      } @else {
+        ⬆️ Upload
+      }
+    </button>
+
+    @if (statusMessage()) {
+      <div class="status" [class.success]="success()" [class.error]="!success()">
+        {{ statusMessage() }}
+      </div>
+    }
+  </div>
+</div>

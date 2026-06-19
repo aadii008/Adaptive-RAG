@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="brand">
+    <span class="logo">🤖</span>
+    <div>
+      <h1>Adaptive RAG</h1>
+      <p class="subtitle">Agentic AI Chatbot</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="upload-btn" (click)="onUpload()" title="Upload document">
+      📚 Upload
+    </button>
+    <div class="session-pill" title="Active session">
+      <span class="dot"></span>
+      <span class="session-id">{{ shortId() }}</span>
+    </div>
+  </div>
+</header>
